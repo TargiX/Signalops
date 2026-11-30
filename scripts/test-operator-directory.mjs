@@ -153,11 +153,21 @@ try {
   assert.equal(await resolveSignalOpsWorkspaceOwnerSubjectV1("tenant-a"), "owner-second");
   restore();
 
-  stubSupabaseFetch((url, table) => {
+  // Reapply the configured environment: restore() above removed it, and
+  // without Supabase configuration this lookup would return null at the
+  // configuration guard before reaching the stub, so the empty-owner case
+  // would pass without exercising the empty-response path at all.
+  withEnv(baseEnv);
+  const emptyOwnerCalls = stubSupabaseFetch((url, table) => {
     assert.equal(table, "signalops_v1_operator_memberships");
     return jsonResponse([]);
   });
   assert.equal(await resolveSignalOpsWorkspaceOwnerSubjectV1("tenant-a"), null);
+  assert.equal(
+    emptyOwnerCalls.length,
+    1,
+    "the empty-owner lookup must reach Supabase exactly once",
+  );
 } finally {
   restore();
 }
