@@ -170,7 +170,8 @@ assert.equal(
 // Top-level await is legal in an .mjs, so node --check parses the snippet verbatim.
 const { execFileSync } = await import("node:child_process");
 const { writeFileSync, unlinkSync } = await import("node:fs");
-const tmp = `${process.env.TMPDIR ?? "/tmp"}/signalops-quickstart-${process.pid}.mjs`;
+const { tmpdir } = await import("node:os");
+const tmp = `${tmpdir()}/signalops-quickstart-${process.pid}.mjs`;
 writeFileSync(tmp, raw);
 try {
   const syntax = execFileSync(process.execPath, ["--check", tmp], { encoding: "utf8" });
