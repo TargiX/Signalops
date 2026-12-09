@@ -42,7 +42,8 @@
     "admin": "node scripts/signalops-admin.mjs",
     "test:quickstart:v1": "node scripts/test-signalops-quickstart-v1.mjs",
     "test:internal-auth": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-internal-auth.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test:csv-download && pnpm test:consumer-guard-handoff && pnpm test:home-navigation && pnpm test:live-cockpit:v1 && pnpm test:contract:v1 && pnpm test:ops:v1 && pnpm test:trace:v1 && pnpm test:incidents:v1 && pnpm test:producer:v1 && pnpm test:auth:v1 && pnpm test:production:v1 && pnpm test:self-serve:v1 && pnpm test:public-beta:v1 && pnpm test:cockpit-focus-link && pnpm test:dashboard-queue-focus && pnpm test:replay-history && pnpm test:replay-routing && pnpm test:spend-guard && pnpm test:provider-escalation && pnpm test:admin:v1 && pnpm test:events && pnpm test:ingest && pnpm test:quickstart:v1 && pnpm test:internal-auth && pnpm build"
+    "test:operator-session": "node --import ./scripts/register-test-hooks.mjs --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-operator-session.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:csv-download && pnpm test:consumer-guard-handoff && pnpm test:home-navigation && pnpm test:live-cockpit:v1 && pnpm test:contract:v1 && pnpm test:ops:v1 && pnpm test:trace:v1 && pnpm test:incidents:v1 && pnpm test:producer:v1 && pnpm test:auth:v1 && pnpm test:production:v1 && pnpm test:self-serve:v1 && pnpm test:public-beta:v1 && pnpm test:cockpit-focus-link && pnpm test:dashboard-queue-focus && pnpm test:replay-history && pnpm test:replay-routing && pnpm test:spend-guard && pnpm test:provider-escalation && pnpm test:admin:v1 && pnpm test:events && pnpm test:ingest && pnpm test:quickstart:v1 && pnpm test:internal-auth && pnpm test:operator-session && pnpm build"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
